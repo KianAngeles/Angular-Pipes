@@ -1,0 +1,165 @@
+<div class="page">
+
+  <div class="header">
+    <h2>Angular Pipes Demo</h2>
+    <p class="badge">Kian Charles S. Angeles</p>
+  </div>
+
+  <div class="grid">
+
+    <!-- Date Overview -->
+    <section class="card span-12">
+      <h3>Date Pipe</h3>
+      <div class="row">
+        <span class="label">Today's date</span>
+        <span class="out">{{ presentDate | date }}</span>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="row">
+        <span class="label">Short Date</span>
+        <span class="out">{{ presentDate | date:'shortDate' }}</span>
+      </div>
+      <div class="row">
+        <span class="label">Full Date</span>
+        <span class="out">{{ presentDate | date:'fullDate' }}</span>
+      </div>
+      <div class="row">
+        <span class="label">Formatted (M/dd/yyyy)</span>
+        <span class="out">{{ presentDate | date:'M/dd/yyyy' }}</span>
+      </div>
+      <div class="row">
+        <span class="label">Hours & Minutes</span>
+        <span class="out">{{ presentDate | date:'h:mm' }}</span>
+      </div>
+    </section>
+
+    <!-- Chained Pipes -->
+    <section class="card span-6">
+      <h3>Chained Pipes</h3>
+      <div class="row">
+        <span class="label">Uppercase</span>
+        <span class="out">{{ presentDate | date:'fullDate' | uppercase }}</span>
+      </div>
+      <div class="row">
+        <span class="label">Lowercase</span>
+        <span class="out">{{ presentDate | date:'medium' | lowercase }}</span>
+      </div>
+      <p class="note">
+        Chaining applies multiple pipes in order (DatePipe then text formatting).
+      </p>
+    </section>
+
+    <!-- Async Pipe -->
+    <section class="card span-6">
+      <h3>Async Pipe</h3>
+      <div class="row">
+        <span class="label">Live time (updates)</span>
+        <span class="out">{{ time$ | async | date:'mediumTime' }}</span>
+      </div>
+      <p class="note">
+        AsyncPipe subscribes to the observable and updates the view automatically.
+      </p>
+    </section>
+
+    <!-- Currency Pipe -->
+    <section class="card span-6">
+      <h3>Currency Pipe</h3>
+      <div class="row">
+        <span class="label">Default currency</span>
+        <span class="out">{{ price | currency }}</span>
+      </div>
+      <div class="row">
+        <span class="label">INR</span>
+        <span class="out">{{ price | currency:'INR' }}</span>
+      </div>
+    </section>
+
+    <!-- Slice Pipe -->
+    <section class="card span-6">
+      <h3>Slice Pipe</h3>
+      <div class="row">
+        <span class="label">Start index (2)</span>
+        <span class="out">{{ fruits | slice:2 }}</span>
+      </div>
+      <div class="row">
+        <span class="label">Start 1 to end 4</span>
+        <span class="out">{{ fruits | slice:1:4 }}</span>
+      </div>
+      <div class="row">
+        <span class="label">Negative index (-2)</span>
+        <span class="out">{{ fruits | slice:-2 }}</span>
+      </div>
+      <div class="row">
+        <span class="label">Negative range (-4 to -2)</span>
+        <span class="out">{{ fruits | slice:-4:-2 }}</span>
+      </div>
+    </section>
+
+    <!-- Decimal Pipe -->
+    <section class="card span-6">
+      <h3>Decimal Pipe</h3>
+      <div class="row">
+        <span class="label">No formatting</span>
+        <span class="out">{{ decimalNum1 }}</span>
+      </div>
+      <div class="row">
+        <span class="label">Format (3.1)</span>
+        <span class="out">{{ decimalNum1 | number:'3.1' }}</span>
+      </div>
+      <div class="row">
+        <span class="label">Format (2.1-4)</span>
+        <span class="out">{{ decimalNum1 | number:'2.1-4' }}</span>
+      </div>
+      <div class="row">
+        <span class="label">decimalNum2 (2.1-4)</span>
+        <span class="out">{{ decimalNum2 | number:'2.1-4' }}</span>
+      </div>
+    </section>
+
+    <!-- Percent Pipe -->
+    <section class="card span-6">
+      <h3>Percent Pipe</h3>
+      <div class="row">
+        <span class="label">Completion Rate</span>
+        <span class="out">{{ completionRate | percent }}</span>
+      </div>
+      <div class="row">
+        <span class="label">Formatted (1.0-2)</span>
+        <span class="out">{{ completionRate | percent:'1.0-2' }}</span>
+      </div>
+      <p class="note">
+        The PercentPipe formats a numeric value as a percentage.
+        It multiplies the number by 100 and appends the percent (%) symbol.
+        This pipe is useful for displaying rates, progress, and statistical values.
+      </p>
+    </section>
+
+    <!-- JSON + KeyValue -->
+    <section class="card span-8">
+      <h3>Json Pipe</h3>
+      <pre>{{ student | json }}</pre>
+      <p class="note">
+        The JsonPipe converts an object or array into a JSON-formatted string.
+        It helps display complex data structures in a readable and organized way.
+        This pipe is commonly used for debugging and inspecting object values in templates.
+      </p>
+    </section>
+
+    <section class="card span-4">
+      <h3>KeyValue Pipe</h3>
+      <ul>
+        <li *ngFor="let item of grades | keyvalue">
+          <strong>{{ item.key }}</strong>: {{ item.value }}
+        </li>
+      </ul>
+      <p class="note">
+      The KeyValuePipe transforms an object into a list of key and value pairs.
+      This allows the object to be iterated using the ngFor directive in the template.
+      It is useful when displaying dynamic object data such as records or configurations.
+      </p>
+    </section>
+
+  </div>
+</div>
